@@ -1,0 +1,67 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مساحة العمل | إدارة المهام</title>
+  <link rel="stylesheet" href="{% static 'tasks/dashboard.css' %}">
+  <script src="{% static 'tasks/dashboard.js' %}" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  </svg>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark"><svg><use href="#grid"/></svg></span><div><strong>مساحة العمل</strong><small>إدارة المهام</small></div></div>
+      <div class="nav-label">القائمة الرئيسية</div>
+      <nav aria-label="التنقل">
+        <a class="nav-link active" href="#overview"><svg><use href="#grid"/></svg> لوحة المعلومات</a>
+        <a class="nav-link" href="#tasks"><svg><use href="#list"/></svg> جميع المهام</a>
+      </nav>
+      <div class="sidebar-note"><span class="dot"></span> نسخة تعليمية تجريبية</div>
+    </aside>
+    <main>
+      <header id="overview" class="page-header">
+        <div><div class="eyebrow">نظرة عامة / لوحة المعلومات</div><h1>لوحة المهام</h1><p>تابع تقدم العمل ونظّم مهامك من مكان واحد.</p></div>
+        <button class="primary" id="add-task"><svg><use href="#plus"/></svg> مهمة جديدة</button>
+      </header>
+      <section class="stats" aria-label="ملخص المهام">
+        <article class="stat"><span class="icon-box blue"><svg><use href="#list"/></svg></span><div><span>إجمالي المهام</span><strong id="total">0</strong></div></article>
+        <article class="stat"><span class="icon-box green"><svg><use href="#check"/></svg></span><div><span>المكتملة</span><strong id="completed">0</strong></div></article>
+        <article class="stat"><span class="icon-box amber"><svg><use href="#clock"/></svg></span><div><span>قيد التنفيذ</span><strong id="pending">0</strong></div></article>
+      </section>
+      <section class="panel" id="tasks">
+        <div class="panel-header"><div><h2>قائمة المهام</h2><p>ابحث عن مهمة أو غيّر حالتها.</p></div></div>
+        <div class="toolbar">
+          <div class="search"><svg><use href="#search"/></svg><input id="search" type="search" placeholder="ابحث في المهام..." aria-label="البحث في المهام"></div>
+          <div class="filters" aria-label="تصفية حسب الحالة">
+            <button class="filter selected" data-filter="all" aria-pressed="true">الكل</button>
+            <button class="filter" data-filter="pending" aria-pressed="false">قيد التنفيذ</button>
+            <button class="filter" data-filter="completed" aria-pressed="false">مكتملة</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>المهمة</th><th>موعد التسليم</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="task-list"></tbody></table></div>
+        <p class="empty" id="empty" hidden>لا توجد مهام مطابقة.</p>
+      </section>
+      <p class="footnote">البيانات تجريبية وتُحفظ في هذا المتصفح فقط.</p>
+    </main>
+  </div>
+  <dialog id="task-dialog">
+    <form id="task-form">
+      <div class="dialog-header"><h2>إضافة مهمة</h2><button type="button" id="close-dialog" class="close" aria-label="إغلاق">×</button></div>
+      <label for="title">عنوان المهمة</label><input id="title" maxlength="200" required placeholder="مثال: إعداد تقرير المبيعات">
+      <label for="description">الوصف</label><textarea id="description" required rows="3" placeholder="اكتب تفاصيل المهمة"></textarea>
+      <label for="due-date">موعد التسليم (اختياري)</label><input id="due-date" type="date">
+      <button class="primary" type="submit">حفظ المهمة</button>
+    </form>
+  </dialog>
+</body>
+</html>
